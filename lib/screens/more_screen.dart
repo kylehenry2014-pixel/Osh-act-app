@@ -18,6 +18,7 @@ import 'daily_citation_screen.dart';
 import 'subscription_screen.dart';
 import 'toolbox_talks_screen.dart';
 import 'ohs_document_library_screen.dart';
+import 'hazard_hunter_screen.dart';
 
 const String _kFormspreeEndpoint = 'https://formspree.io/f/mkjwqjze';
 const String _kPrivacyPolicyUrl = 'https://ohs-act-app.web.app/privacy.html';
@@ -319,6 +320,8 @@ class _MoreScreenState extends State<MoreScreen> {
         return AppIcons.warningAmberRounded;
       case 'Daily Citation':
         return AppIcons.menuBookOutlined;
+      case 'Hazard Hunter':
+        return AppIcons.healthAndSafetyOutlined;
       case 'Checklists':
         return AppIcons.checklist;
       case 'ISO Standards':
@@ -646,6 +649,18 @@ class _MoreScreenState extends State<MoreScreen> {
                   )),
                   title: 'Legal Appointments',
                   subtitle: '43 editable appointment templates',
+                ),
+                const SizedBox(height: 12),
+                _card(
+                  onTap: () async {
+                    await Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const HazardHunterScreen(),
+                      ),
+                    );
+                  },
+                  title: 'Hazard Hunter',
+                  subtitle: 'Safety game - 6 missions, 33 hazards',
                 ),
                 const SizedBox(height: 12),
                 _card(

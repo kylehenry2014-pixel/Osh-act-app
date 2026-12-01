@@ -69,7 +69,64 @@ class ReleaseHistory {
   ReleaseHistory._();
 
   static const List<AppRelease> releases = <AppRelease>[
-    // Verified public releases will be added here.
+    AppRelease(
+      version: '1.2.0',
+      buildNumber: 17,
+      releaseDate: '1 December 2026',
+      summary: 'Introducing Hazard Hunter and 156 editable '
+          'occupational health and safety document templates.',
+      changes: <ReleaseChange>[
+        ReleaseChange(
+          type: ReleaseChangeType.newFeature,
+          description: 'Hazard Hunter: six interactive safety '
+              'missions featuring 33 workplace hazards.',
+        ),
+        ReleaseChange(
+          type: ReleaseChangeType.newFeature,
+          description: 'XP, achievements, player rankings and '
+              'campaign progression.',
+        ),
+        ReleaseChange(
+          type: ReleaseChangeType.newFeature,
+          description: '108 safety checklists and compliance audits.',
+        ),
+        ReleaseChange(
+          type: ReleaseChangeType.newFeature,
+          description: '43 editable legal appointment documents.',
+        ),
+        ReleaseChange(
+          type: ReleaseChangeType.newFeature,
+          description: 'Five Excel registers and logs.',
+        ),
+        ReleaseChange(
+          type: ReleaseChangeType.improvement,
+          description: 'Automatic cloud saving and restoration '
+              'of Hazard Hunter progress.',
+        ),
+        ReleaseChange(
+          type: ReleaseChangeType.improvement,
+          description: 'Categorised and searchable document libraries.',
+        ),
+        ReleaseChange(
+          type: ReleaseChangeType.improvement,
+          description: 'Editable Word and Excel documents with '
+              'native Save As functionality.',
+        ),
+        ReleaseChange(
+          type: ReleaseChangeType.improvement,
+          description: 'Shared daily document allowances of '
+              '2 for Free users and 20 for Pro users.',
+        ),
+        ReleaseChange(
+          type: ReleaseChangeType.bugFix,
+          description: 'Moved Hazard Hunter from Home to Safety Tools.',
+        ),
+        ReleaseChange(
+          type: ReleaseChangeType.bugFix,
+          description: 'Restored release information in the Updates section.',
+        ),
+      ],
+    ),
   ];
 
   static List<AppRelease> get newestFirst {
