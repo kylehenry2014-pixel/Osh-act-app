@@ -329,6 +329,140 @@ class AdService {
     }
   }
 
+  // Hazard Hunter stage advertisements.
+  // Google Android interstitial test unit.
+  static const String _gameInterstitialUnitId =
+      'ca-app-pub-3940256099942544/1033173712';
+
+  Future<InterstitialAd?> _loadGameInterstitial() async {
+    try {
+      await init();
+    } catch (_) {
+      return null;
+    }
+
+    final completer = Completer<InterstitialAd?>();
+
+    final timer = Timer(_loadTimeout, () {
+      if (!completer.isCompleted) {
+        completer.complete(null);
+      }
+    });
+
+    try {
+      unawaited(
+        InterstitialAd.load(
+          adUnitId: _gameInterstitialUnitId,
+          request: const AdRequest(),
+          adLoadCallback: InterstitialAdLoadCallback(
+            onAdLoaded: (ad) {
+              if (completer.isCompleted) {
+                unawaited(ad.dispose());
+                return;
+              }
+              completer.complete(ad);
+            },
+            onAdFailedToLoad: (error) {
+              debugPrint(
+                'Game interstitial load failed: ${error.code}',
+              );
+              if (!completer.isCompleted) {
+                completer.complete(null);
+              }
+            },
+          ),
+        ).catchError((Object error) {
+          if (!completer.isCompleted) {
+            completer.complete(null);
+          }
+        }),
+      );
+
+      return await completer.future;
+    } catch (_) {
+      return null;
+    } finally {
+      timer.cancel();
+    }
+  }
+
+  Future<bool> showGameInterstitial({
+    required bool Function() canPresent,
+  }) async {
+    if (isBusy || !canPresent()) return false;
+
+    _watchingAds = true;
+
+    try {
+      final ad = await _loadGameInterstitial();
+
+      if (ad == null) return false;
+
+      if (!canPresent() || _presentationActive) {
+        await ad.dispose();
+        return false;
+      }
+
+      _presentationActive = true;
+
+      final completer = Completer<bool>();
+      var closed = false;
+
+      void finish(bool dismissed) {
+        if (closed) return;
+
+        closed = true;
+        _presentationActive = false;
+
+        unawaited(ad.dispose());
+
+        if (!completer.isCompleted) {
+          completer.complete(dismissed);
+        }
+      }
+
+      final timer = Timer(_showTimeout, () {
+        if (!completer.isCompleted) {
+          completer.complete(false);
+        }
+      });
+
+      try {
+        ad.fullScreenContentCallback =
+            FullScreenContentCallback(
+          onAdDismissedFullScreenContent: (_) {
+            finish(true);
+          },
+          onAdFailedToShowFullScreenContent: (_, error) {
+            debugPrint(
+              'Game interstitial show failed: ${error.code}',
+            );
+            finish(false);
+          },
+        );
+
+        try {
+          await ad.show();
+        } catch (_) {
+          finish(false);
+        }
+
+        return await completer.future;
+      } finally {
+        timer.cancel();
+      }
+    } catch (_) {
+      debugPrint('Game interstitial unavailable.');
+      return false;
+    } finally {
+      _watchingAds = false;
+
+      if (!_presentationActive) {
+        unawaited(preload());
+      }
+    }
+  }
+
   Future<T?> runWithAd<T>({
     required bool isPro,
     required Future<T> Function() task,

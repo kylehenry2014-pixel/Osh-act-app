@@ -17,6 +17,7 @@ import 'signage_screen.dart';
 import 'daily_citation_screen.dart';
 import 'subscription_screen.dart';
 import 'toolbox_talks_screen.dart';
+import 'ohs_document_library_screen.dart';
 
 const String _kFormspreeEndpoint = 'https://formspree.io/f/mkjwqjze';
 const String _kPrivacyPolicyUrl = 'https://ohs-act-app.web.app/privacy.html';
@@ -632,6 +633,22 @@ class _MoreScreenState extends State<MoreScreen> {
                 ),
                 const SizedBox(height: 12),
                 _card(
+                  onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
+                    builder: (_) => const OhsDocumentLibraryScreen(),
+                  )),
+                  title: 'Checklists',
+                  subtitle: '113 checklists, audits, registers and logs',
+                ),
+                const SizedBox(height: 12),
+                _card(
+                  onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
+                    builder: (_) => const OhsDocumentLibraryScreen(appointments: true),
+                  )),
+                  title: 'Legal Appointments',
+                  subtitle: '43 editable appointment templates',
+                ),
+                const SizedBox(height: 12),
+                _card(
                   onTap: _openToolboxTalks,
                   title: 'Toolbox Talks',
                   subtitle: '1000 talks across 50 categories',
@@ -681,23 +698,9 @@ class _MoreScreenState extends State<MoreScreen> {
                   'More professional tools are on the way.',
                 ),
                 _card(
-                  onTap: () => _showComingSoon('Checklists'),
-                  title: 'Checklists',
-                  subtitle: 'Site safety checklists',
-                  comingSoon: true,
-                ),
-                const SizedBox(height: 12),
-                _card(
                   onTap: () => _showComingSoon('ISO Standards'),
                   title: 'International Organization for Standardization',
                   subtitle: '${IsoRepository.instance.all.length} clauses',
-                  comingSoon: true,
-                ),
-                const SizedBox(height: 12),
-                _card(
-                  onTap: () => _showComingSoon('Legal Appointments'),
-                  title: 'Legal Appointments',
-                  subtitle: 'OHS Act appointment letter templates',
                   comingSoon: true,
                 ),
                 const SizedBox(height: 12),

@@ -14,6 +14,7 @@ class DocumentIntegrity {
     'webp',
     'pdf',
     'docx',
+    'xlsx',
   };
 
   static String extensionFor(String fileName) {
@@ -83,7 +84,8 @@ class DocumentIntegrity {
         ]);
 
       case 'docx':
-        // A DOCX uses a ZIP container. This check does
+      case 'xlsx':
+        // Office Open XML documents use a ZIP container. This check does
         // not verify its internal Office XML structure.
         return _matches(bytes, const [
           0x50, 0x4B, 0x03, 0x04,

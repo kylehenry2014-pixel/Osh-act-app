@@ -8,6 +8,7 @@ import '../theme/app_theme.dart';
 import '../theme/appearance_controller.dart';
 import 'notifications_screen.dart';
 import 'detail_screen.dart';
+import 'hazard_hunter_screen.dart';
 
 class ExploreScreen extends StatefulWidget {
   final bool autoFocusSearch;
@@ -529,6 +530,49 @@ class _HomeGrid extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
       children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          child: Card(
+            color: const Color(0xFF202820),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(8),
+              side: const BorderSide(
+                color: Color(0xFFC99B37),
+              ),
+            ),
+            child: ListTile(
+              contentPadding: const EdgeInsets.all(16),
+              leading: const Icon(
+                Icons.sports_esports_outlined,
+                color: Color(0xFFF2BD41),
+                size: 34,
+              ),
+              title: const Text(
+                'Hazard Hunter',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              subtitle: const Text(
+                'Safety Games - 6 missions, 33 hazards',
+                style: TextStyle(color: Colors.white70),
+              ),
+              trailing: const Icon(
+                Icons.chevron_right,
+                color: Color(0xFFF2BD41),
+              ),
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) =>
+                        const HazardHunterScreen(),
+                  ),
+                );
+              },
+            ),
+          ),
+        ),
         Padding(
           padding: const EdgeInsets.fromLTRB(6, 8, 6, 4),
           child: Text('ACTS',
